@@ -27,8 +27,8 @@ type snapKey struct {
 
 // snapshotEntry holds the latest flush callback for one destination. WHY a
 // generic flush (not a marshal): a service with its own on-disk layout (the
-// DynamoDB per-table logs) writes incrementally instead of
-// handing back one whole-store blob.
+// DynamoDB per-table logs, the S3 blob store) persists itself through
+// ScheduleFlush instead of handing back one whole-store blob.
 type snapshotEntry struct {
 	flush func() error
 	dirty bool
